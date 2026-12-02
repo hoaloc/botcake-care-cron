@@ -7,3 +7,6 @@ Lịch tự động gọi kiểm tra "nhắc lại khi khách không trả lời
 - Web kiểm chứng token (chữ ký + repo + workflow) rồi mới chạy kiểm tra — xem `src/lib/githubOidc.ts` trong code web.
 - Lịch 15 phút của Vercel Schedules vẫn chạy dự phòng; nút "Chạy kiểm tra ngay" trong trang Tự động hóa vẫn dùng được.
 - Tắt lịch: vào repo này → Actions → chọn workflow → Disable workflow.
+
+
+Trang thai 2026-12-02 11:15: dang cho GitHub nhan lich chay tu dong lan dau.

@@ -1,0 +1,27 @@
+name: Care follow-up check (every 5 min)
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Get GitHub OIDC token
+        run: |
+          resp=$(curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=botcake-ai")
+          printf %s "$resp" | python3 -c "import sys,json; print(json.load(sys.stdin)['value'])" > /tmp/botcake_idtoken.txt
+          echo "token bytes: $(wc -c < /tmp/botcake_idtoken.txt)"
+      - name: Trigger care follow-up check
+        run: |
+          code=$(curl -s -o /tmp/care_out.json -w "%{http_code}" -H "Authorization: Bearer $(cat /tmp/botcake_idtoken.txt)" "https://botcake-ai.com/api/cron/care-followup")
+          echo "HTTP $code"
+          head -c 500 /tmp/care_out.json; echo
+          test "$code" = "200"
